@@ -1,0 +1,196 @@
+/* 🔹 RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* 🔹 BODY */
+body{
+    background:#d8f3dc;
+    min-height:100vh;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* 🔹 CONTENEDOR */
+.container{
+    width:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+/* 🔹 TARJETA */
+.card{
+    width:100%;
+    max-width:950px;
+
+    background:#ffffff;
+
+    padding:50px;
+
+    border-radius:25px;
+
+    box-shadow:0 15px 35px rgba(0,0,0,0.12);
+}
+
+/* 🔹 TITULO */
+.card h2{
+    text-align:center;
+    font-size:28px;
+    margin-bottom:35px;
+    color:#1b4332;
+}
+
+/* 🔹 INPUT GROUP */
+.input-group{
+    margin-bottom:25px;
+}
+
+/* 🔹 LABEL */
+.input-group label{
+    display:block;
+    font-size:16px;
+    font-weight:600;
+    margin-bottom:10px;
+    color:#1b4332;
+}
+
+/* 🔹 INPUTS */
+.input-group input,
+.input-group select{
+    width:100%;
+    padding:18px;
+    border:1px solid #b7e4c7;
+    border-radius:14px;
+    font-size:16px;
+    background:#f8fff9;
+    transition:0.3s;
+}
+
+/* 🔹 FOCUS */
+.input-group input:focus,
+.input-group select:focus{
+    outline:none;
+    border-color:#40916c;
+    box-shadow:0 0 5px rgba(64,145,108,0.3);
+}
+
+/* 🔹 HABITACIONES */
+.habitaciones{
+    margin-top:20px;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+
+    gap:20px;
+}
+
+/* 🔹 CARD HABITACIÓN */
+.card-habitacion{
+    background:#f8fff9;
+
+    border:2px solid #d8f3dc;
+
+    border-radius:15px;
+
+    padding:20px;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+    position:relative;
+}
+
+.card-habitacion:hover{
+    border-color:#40916c;
+    transform:translateY(-3px);
+}
+
+/* 🔹 RADIO */
+.card-habitacion input{
+    position:absolute;
+    top:15px;
+    right:15px;
+    transform:scale(1.2);
+}
+
+/* 🔹 INFO */
+.card-habitacion .info h3{
+    color:#2d6a4f;
+    margin-bottom:8px;
+}
+
+.card-habitacion .precio{
+    color:#40916c;
+    font-weight:bold;
+    margin:8px 0;
+}
+
+.card-habitacion .descripcion{
+    color:#52796f;
+    font-size:14px;
+}
+
+/* 🔹 SELECCIONADO */
+.card-habitacion input:checked + .info{
+    border-left:5px solid #40916c;
+    padding-left:10px;
+}
+
+/* 🔹 BOTÓN */
+button{
+    width:100%;
+
+    padding:16px;
+
+    border:none;
+
+    background:#40916c;
+
+    color:white;
+
+    border-radius:14px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+    margin-top:30px;
+
+    transition:0.3s;
+}
+
+button:hover{
+    background:#2d6a4f;
+}
+
+/* 🔹 BOTÓN VOLVER */
+.back{
+    display:block;
+
+    text-align:center;
+
+    margin-top:20px;
+
+    text-decoration:none;
+
+    color:#2d6a4f;
+
+    font-size:16px;
+
+    font-weight:600;
+}
+
+/* 🔹 MENSAJE VACÍO */
+.habitaciones p{
+    text-align:center;
+    color:#52796f;
+}

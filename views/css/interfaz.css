@@ -1,0 +1,167 @@
+/* 🔹 RESET */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI', sans-serif;
+}
+
+/* 🔹 BODY */
+body{
+    background:#d8f3dc;
+    min-height:100vh;
+    color:#1b4332;
+}
+
+/* 🔹 CONTENEDOR */
+.container{
+    max-width:1100px;
+    margin:auto;
+    padding:30px;
+}
+
+/* 🔹 HEADER */
+.header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+
+.header h1{
+    font-size:32px;
+    color:#1b4332;
+}
+
+.header p{
+    color:#52796f;
+    margin-top:5px;
+}
+
+/* 🔹 BOTONES */
+.btn{
+    padding:12px 18px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+    display:inline-block;
+    color:white;
+    margin-left:10px;
+}
+
+/* 🔹 BOTÓN RESERVAR */
+.reservar{
+    background:#2d6a4f;
+}
+
+.reservar:hover{
+    background:#1b4332;
+}
+
+/* 🔹 BOTÓN LOGOUT */
+.logout{
+    background:#ef4444;
+}
+
+.logout:hover{
+    background:#dc2626;
+}
+
+/* 🔹 CONTENEDOR TABLA */
+.tabla-container{
+    background:#ffffff;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* 🔹 TÍTULO */
+.tabla-container h2{
+    margin-bottom:20px;
+    color:#1b4332;
+    font-size:28px;
+}
+
+/* 🔹 TABLA */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+/* 🔹 ENCABEZADO */
+th{
+    background:#95d5b2;
+    color:#1b4332;
+    text-align:left;
+    padding:15px;
+    font-size:16px;
+}
+
+/* 🔹 CELDAS */
+td{
+    padding:15px;
+    border-bottom:1px solid #d8f3dc;
+    color:#1b4332;
+    background:#f8fff9;
+}
+
+/* 🔹 HOVER FILAS */
+tr:hover td{
+    background:#e9fcef;
+}
+
+/* 🔹 BOTÓN EDITAR */
+.btn-edit{
+    background:#40916c;
+    color:white;
+    padding:7px 12px;
+    border-radius:8px;
+    text-decoration:none;
+    transition:0.3s;
+    margin-right:5px;
+}
+
+.btn-edit:hover{
+    background:#2d6a4f;
+}
+
+/* 🔹 BOTÓN ELIMINAR */
+.btn-delete{
+    background:#ef4444;
+    color:white;
+    padding:7px 12px;
+    border-radius:8px;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.btn-delete:hover{
+    background:#dc2626;
+}
+
+/* 🔹 MENSAJE VACÍO */
+.empty{
+    text-align:center;
+    padding:20px;
+    color:#52796f;
+}
+
+/* 🔹 RESPONSIVE */
+@media(max-width:768px){
+
+    .header{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:15px;
+    }
+
+    table{
+        font-size:14px;
+    }
+
+    .btn{
+        margin-left:0;
+        margin-top:5px;
+    }
+}   
