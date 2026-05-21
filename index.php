@@ -28,7 +28,7 @@ $action = $_GET['action'] ?? 'home';
 
 switch ($action) {
 
-    // 🔹 AUTH
+    
     case 'getFormRegisterUser':
         $auth->getFormRegisterUser();
         break;
