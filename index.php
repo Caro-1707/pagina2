@@ -10,6 +10,7 @@ require_once 'controllers/AuthController.php';
 require_once 'controllers/ControllerReserva.php';
 require_once 'controllers/pdfController.php';
 require_once 'controllers/excelController.php';
+require_once 'controllers/emailController.php'; 
 
 // Models
 require_once 'models/user.php';
@@ -19,14 +20,15 @@ require_once 'models/reserva.php';
 $auth = new AuthController();
 $reserva = new ReservaController();
 $pdf = new pdfController();
-$excel = new excelController();    
+$excel = new excelController();
+$email = new emailController(); 
 
 
 $action = $_GET['action'] ?? 'home';
 
 switch ($action) {
 
-    
+    // 🔹 AUTH
     case 'getFormRegisterUser':
         $auth->getFormRegisterUser();
         break;
@@ -48,13 +50,13 @@ switch ($action) {
         break;
 
 
-
+    // 🔹 INTERFAZ
     case 'interfaz':
         $reserva->interfaz();
         break;
 
 
-    //  RESERVAS
+    // 🔹 RESERVAS
     case 'crearReserva':
         $reserva->formReserva();
         break;
@@ -78,22 +80,27 @@ switch ($action) {
     case 'getRoomsByType':
         $reserva->getRoomsByType();
         break;
-        
+
+
+    // 🔹 PDF
     case 'generarPDF':
         $pdf->generarPDF($_GET['id']);
-         break;
-
-    case 'generateExcel':
-        $excel->generateExcel();
         break;
 
-    case 'generate email':
-        echo "Enviando email";
-        break;
-    
-        
 
-    //  DEFAULT
+    // 🔹 EXCEL
+    case 'generarExcel':
+        $excel->generarExcel();
+        break;
+
+
+    // 🔹 EMAIL
+    case 'enviarCorreo':
+        $email->enviarCorreo();
+        break;
+
+
+    // 🔹 DEFAULT
     case 'home':
     default:
         require 'views/home.php';

@@ -21,49 +21,27 @@ class ReservaController {
         exit;
     }
 
-    $errores = [];
-
-    $fecha_inicio = $datos['fecha_inicio'] ?? '';
-    $fecha_final  = $datos['fecha_final'] ?? '';
-    $habitacion_id = $datos['habitacion_id'] ?? '';
-
-    //  VALIDACIONES
-    if (empty($fecha_inicio)) {
-        $errores[] = "La fecha de inicio es obligatoria";
-    }
-
-    if (empty($fecha_final)) {
-        $errores[] = "La fecha final es obligatoria";
-    }
-
-    if (empty($habitacion_id)) {
-        $errores[] = "Debe seleccionar una habitación";
-    }
-
-    $hoy = date('Y-m-d');
-
-    if ($fecha_inicio < $hoy) {
-        $errores[] = "La fecha de inicio no puede ser menor a hoy";
-    }
-
-    if ($fecha_final <= $fecha_inicio) {
-        $errores[] = "La fecha final debe ser mayor a la inicial";
-    }
-
-    if (!empty($errores)) {
-        $_SESSION['errors'] = $errores;
-        header('Location: index.php?action=crearReserva');
-        exit;
-    }
-
-    
     $reserva = new Reserva();
+
     $user_id = $_SESSION['user']['id'];
 
-    $reserva->guardar($datos, $user_id);
     
+    $guardar = $reserva->guardar($datos, $user_id);
+
+    
+    if ($guardar > 0) {
+
+        
+        require_once 'controllers/emailController.php';
+
+        $email = new EmailController();
+        $email->enviarCorreo();
+
+        $_SESSION['success'] = "Reserva realizada correctamente";
+    }
 
     header('Location: index.php?action=interfaz');
+    exit;
 }
 
     public function interfaz() {

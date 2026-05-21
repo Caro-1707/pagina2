@@ -13,21 +13,20 @@
 
 <div class="container">
 
-    <!-- 🔹 CARD -->
     <div class="card">
 
-        <h2>Editar Reserva</h2>
+        <h2>🌿 Editar Reserva</h2>
 
         <form action="<?= SITE_URL ?>index.php?action=actualizarReserva" method="POST">
 
-            <!-- 🔹 ID -->
+            <!-- ID -->
             <input 
                 type="hidden"
                 name="id"
                 value="<?= $_SESSION['reserva']['id'] ?>"
             >
 
-            <!-- 🔹 FECHA INICIO -->
+            <!-- FECHA INICIO -->
             <div class="input-group">
 
                 <label>Fecha Inicio</label>
@@ -43,7 +42,7 @@
 
             </div>
 
-            <!-- 🔹 FECHA FINAL -->
+            <!-- FECHA FINAL -->
             <div class="input-group">
 
                 <label>Fecha Final</label>
@@ -59,7 +58,7 @@
 
             </div>
 
-            <!-- 🔹 CATEGORÍA -->
+            <!-- CATEGORÍA -->
             <div class="input-group">
 
                 <label>Categoría</label>
@@ -97,15 +96,15 @@
 
             </div>
 
-            <!-- 🔹 HABITACIONES -->
+            <!-- HABITACIONES -->
             <div id="habitaciones" class="habitaciones"></div>
 
-            <!-- 🔹 BOTÓN -->
+            <!-- BOTÓN -->
             <button type="submit">
-                Actualizar Reserva
+                🌿 Actualizar Reserva
             </button>
 
-            <!-- 🔹 VOLVER -->
+            <!-- VOLVER -->
             <a 
                 href="<?= SITE_URL ?>index.php?action=interfaz"
                 class="back"
@@ -121,7 +120,7 @@
 
 <script>
 
-// 🔹 CARGAR HABITACIONES
+// CARGAR HABITACIONES
 function cargarHabitaciones(categoria_id, habitacionSeleccionada = null){
 
     let contenedor = document.getElementById('habitaciones');
@@ -152,7 +151,7 @@ function cargarHabitaciones(categoria_id, habitacionSeleccionada = null){
 
                         <div class="info">
 
-                            <h3>Habitación</h3>
+                            <h3>🏡 Habitación</h3>
 
                             <p>
                                 🛏 ${hab.numero_camas} camas
@@ -186,14 +185,14 @@ function cargarHabitaciones(categoria_id, habitacionSeleccionada = null){
 }
 
 
-// 🔹 CAMBIAR CATEGORÍA
+// CAMBIAR CATEGORÍA
 document.getElementById('categoria').addEventListener('change', function(){
 
     cargarHabitaciones(this.value);
 });
 
 
-// 🔹 CARGA AUTOMÁTICA
+// CARGA AUTOMÁTICA
 window.addEventListener('DOMContentLoaded', () => {
 
     cargarHabitaciones(
@@ -206,7 +205,7 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// 🔹 VALIDACIÓN
+// VALIDACIÓN
 document.querySelector("form").addEventListener("submit", function(e){
 
     let inicio = document.getElementById("fecha_inicio").value;

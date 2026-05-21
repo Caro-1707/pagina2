@@ -83,7 +83,7 @@ class User {
     }
 
 
-    // 🔹 tipos de documento (ESTO FALTABA)
+    //  tipos de documentos
     public function getDocumentTypes() {
 
         $conexion = new Conexion();
@@ -100,7 +100,7 @@ class User {
     }
 
 
-    // 🔹 validar registro (aquí estaba el error)
+    // 🔹 validar registro 
     public function validarRegistro($data) {
 
         $errores = [];

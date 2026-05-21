@@ -19,9 +19,9 @@
         class="card"
     >
 
-        <h2>Reservar Habitación</h2>
+        <h2>🌿 Reservar Habitación</h2>
 
-        <!-- 🔹 FECHA INICIO -->
+        <!-- FECHA INICIO -->
         <div class="input-group">
 
             <label>Fecha Inicio</label>
@@ -36,7 +36,7 @@
 
         </div>
 
-        <!-- 🔹 FECHA FINAL -->
+        <!-- FECHA FINAL -->
         <div class="input-group">
 
             <label>Fecha Final</label>
@@ -51,7 +51,23 @@
 
         </div>
 
-        <!-- 🔹 CATEGORÍA -->
+        <!-- PERSONAS -->
+        <div class="input-group">
+
+            <label>Cantidad de Personas</label>
+
+            <input 
+                type="number" 
+                name="persona"
+                min="1"
+                max="4"
+                placeholder="Ejemplo: 2"
+                required
+            >
+
+        </div>
+
+        <!-- CATEGORÍA -->
         <div class="input-group">
 
             <label>Categoría</label>
@@ -86,11 +102,11 @@
 
         </div>
 
-        <!-- 🔹 TOTAL -->
+        <!-- TOTAL -->
         <div class="total">
 
             <h3>
-                Total: $
+                💰 Total: $
                 <span id="total">
                     0
                 </span>
@@ -98,15 +114,18 @@
 
         </div>
 
-        <!--  HABITACIONES -->
+        <!-- INPUT HIDDEN -->
+        <input type="hidden" name="precio" id="precio_hidden">
+
+        <!-- HABITACIONES -->
         <div id="habitaciones" class="habitaciones"></div>
 
-        <!--  BOTÓN -->
+        <!-- BOTÓN -->
         <button type="submit">
-            Reservar
+            Reservar Ahora
         </button>
 
-        <!--  VOLVER -->
+        <!-- VOLVER -->
         <a 
             href="<?= SITE_URL ?>index.php?action=interfaz"
             class="back"
@@ -120,7 +139,7 @@
 
 <script>
 
-// 🔹 CARGAR HABITACIONES
+// CARGAR HABITACIONES
 document.getElementById('categoria').addEventListener('change', function () {
 
     let categoria_id = this.value;
@@ -156,7 +175,7 @@ document.getElementById('categoria').addEventListener('change', function () {
 
                     <div class="info">
 
-                        <h3>Habitación</h3>
+                        <h3>🏡 Habitación</h3>
 
                         <p>
                             🛏 ${hab.numero_camas} camas
@@ -189,7 +208,7 @@ document.getElementById('categoria').addEventListener('change', function () {
 });
 
 
-// 🔹 CALCULAR TOTAL
+// CALCULAR TOTAL
 function calcularTotal(){
 
     let inicio = document.getElementById("fecha_inicio").value;
@@ -201,6 +220,8 @@ function calcularTotal(){
     if(!inicio || !fin || !habitacion){
 
         document.getElementById("total").innerText = 0;
+
+        document.getElementById("precio_hidden").value = 0;
 
         return;
     }
@@ -217,6 +238,8 @@ function calcularTotal(){
 
         document.getElementById("total").innerText = 0;
 
+        document.getElementById("precio_hidden").value = 0;
+
         return;
     }
 
@@ -226,10 +249,11 @@ function calcularTotal(){
 
     document.getElementById("total").innerText =
         total.toLocaleString();
+
+    document.getElementById("precio_hidden").value = precio;
 }
 
-
-// 🔹 DETECTAR CAMBIOS
+// DETECTAR CAMBIOS
 document.addEventListener("change", function(e){
 
     if(
@@ -249,7 +273,7 @@ document.addEventListener("change", function(e){
 });
 
 
-// 🔹 VALIDACIÓN
+// VALIDACIÓN
 document.querySelector("form").addEventListener("submit", function(e){
 
     let inicio = document.getElementById("fecha_inicio").value;

@@ -63,32 +63,42 @@ class Reserva {
     // 🔹 Guardar reserva
     public function guardar($datos, $user_id) {
 
-        $conexion = new Conexion();
-        $conexion->conectar();
+    $conexion = new Conexion();
+    $conexion->conectar();
 
-        $sql = "INSERT INTO reservas 
-                (fecha_inicio, fecha_final, habitacion_id, user_id)
-                VALUES (?, ?, ?, ?)";
+    $sql = "INSERT INTO reservas 
+    (
+        fecha_inicio,
+        fecha_final,
+        habitacion_id,
+        n_personas,
+        precio,
+        user_id
+    )
+    
+    VALUES (?, ?, ?, ?, ?, ?)";
 
-        $stmt = $conexion->prepare($sql);
+    $stmt = $conexion->prepare($sql);
 
-        $stmt->bind_param(
-            "ssii",
-            $datos['fecha_inicio'],
-            $datos['fecha_final'],
-            $datos['habitacion_id'],
-            $user_id
-        );
+    $stmt->bind_param(
+        "ssiidi",
 
-        $stmt->execute();
+        $datos['fecha_inicio'],
+        $datos['fecha_final'],
+        $datos['habitacion_id'],
+        $datos['persona'],
+        $datos['precio'],
+        $user_id
+    );
 
-        $filas = $stmt->affected_rows;
+    $stmt->execute();
 
-        $conexion->desconectar();
+    $filas = $stmt->affected_rows;
 
-        return $filas;
-    }
+    $conexion->desconectar();
 
+    return $filas;
+}
 
     // 🔹 Obtener reservas por usuario
     public function obtenerPorUsuario($user_id) {
@@ -100,6 +110,8 @@ class Reserva {
                     r.id,
                     r.fecha_inicio,
                     r.fecha_final,
+                    r.n_personas,
+                    r.precio,
                     h.numero_camas,
                     c.nombre AS categoria
                 FROM reservas r

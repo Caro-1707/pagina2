@@ -2,7 +2,7 @@
 class Conexion {
 
     private $mySQLI;
-    private $sql;
+    private $sql;          
     private $result;
     private $filasAfectadas;
 
